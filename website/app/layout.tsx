@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(!sessionStorage.getItem('standout-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-wait')}catch(e){}setTimeout(function(){document.documentElement.classList.remove('intro-wait')},8000)",
+            __html: "try{if((location.pathname==='/'||location.pathname==='/option-3')&&!sessionStorage.getItem('standout-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-wait')}catch(e){}setTimeout(function(){document.documentElement.classList.remove('intro-wait')},8000)",
           }}
         />
         {children}

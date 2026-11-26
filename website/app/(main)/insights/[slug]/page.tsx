@@ -4,7 +4,7 @@ import { ARTICLES, articleFor } from '@/lib/insights'
 import { ArticlePage } from '@/components/pages/InsightsPage'
 import { JsonLd } from '@/components/JsonLd'
 import { PHOTOS } from '@/lib/assets'
-import { articleLd, ldGraph, pageMetadata } from '@/lib/seo'
+import { ARTICLE_SEO, articleLd, ldGraph, pageMetadata } from '@/lib/seo'
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }))
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const hit = articleFor(slug)
   if (!hit) return {}
   const a = hit.article
-  const base = pageMetadata({ title: `${a.title} | Standout`, description: a.dek, path: `/insights/${a.slug}`, image: `/og/insights/${a.slug}.jpg`, type: 'article' })
+  const base = pageMetadata({ title: ARTICLE_SEO[a.slug]?.title ?? `${a.title} | Standout`, description: ARTICLE_SEO[a.slug]?.description ?? a.dek, path: `/insights/${a.slug}`, image: `/og/insights/${a.slug}.jpg`, type: 'article' })
   return { ...base, openGraph: { ...base.openGraph, type: 'article', publishedTime: a.date, section: a.category, authors: ['Standout'] } }
 }
 

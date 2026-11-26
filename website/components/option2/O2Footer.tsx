@@ -17,7 +17,7 @@ export function O2Footer() {
             <li><a href={`mailto:${CONTACT.email}`} className="hover:text-signal">{CONTACT.email}</a></li>
             <li><a href={CONTACT.phoneHref} className="hover:text-signal">{CONTACT.phone}</a></li>
             <li>
-              <a href={CONTACT.mapHref} target="_blank" rel="noreferrer" className="leading-relaxed hover:text-signal">
+              <a href={CONTACT.mapHref} target="_blank" rel="noopener noreferrer" className="leading-relaxed hover:text-signal">
                 {CONTACT.address[0]}
                 <br />
                 {CONTACT.address[1]}

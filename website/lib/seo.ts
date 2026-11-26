@@ -44,13 +44,13 @@ export const PAGE_SEO = {
     path: '/',
     title: 'Exhibition Marketing Agency in Dubai & UAE | Standout',
     description:
-      'Standout is a Dubai exhibition marketing agency: stand graphics, pre-show campaigns, hosts and hostesses, event photo and video, lead capture and post-show nurture, run by one team.',
+      'Dubai exhibition marketing agency: stand graphics, pre-show campaigns, hosts, event photo and video, lead capture and post-show follow-up from one team.',
   },
   about: {
     path: '/about',
     title: 'About Standout | One Exhibition Marketing Team in Dubai',
     description:
-      'Meet Standout, the Dubai-based team that runs exhibition marketing before, during and after the show: design, campaigns, hosts, content, lead capture and follow-up.',
+      'Meet Standout, the Dubai team running exhibition marketing before, during and after the show: design, campaigns, hosts, content and lead follow-up.',
   },
   services: {
     path: '/#services',
@@ -59,7 +59,7 @@ export const PAGE_SEO = {
   },
   packages: {
     path: '/packages',
-    title: 'Exhibition Marketing Packages: Essentials, Marketing & 360 | Standout',
+    title: 'Exhibition Marketing Packages in Dubai | Standout',
     description:
       'Compare Standout’s exhibition marketing packages for UAE shows, Essentials, Marketing and 360, or build your own from ten services.',
   },
@@ -89,7 +89,7 @@ export type ServiceSeo = { title: string; description: string; keyword: string; 
 /** Search copy per service, keyed by slug (same slugs as SERVICE_PAGES). FAQs are drafts for the client to confirm. */
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'stand-graphics': {
-    title: 'Exhibition Stand Graphics & Shell Scheme Branding in Dubai | Standout',
+    title: 'Exhibition Stand Graphics in Dubai | Standout',
     description: 'Exhibition stand graphics in Dubai: wall panels, fascia, counters, screens and hanging banners designed to the organiser’s spec and delivered print-ready.',
     keyword: 'exhibition stand graphics Dubai',
     faqs: [
@@ -195,6 +195,28 @@ export function serviceMetadata(slug: string): Metadata {
   const seo = SERVICE_SEO[slug]
   if (hit === -1 || !seo) return {}
   return pageMetadata({ title: seo.title, description: seo.description, path: `/services/${slug}`, image: `/og/services/${slug}.jpg` })
+}
+
+/* ------------------------------------------------------------------ insights */
+
+/** Search title (under 60 characters with the brand) and description per article; the on-page headline stays as written. */
+export const ARTICLE_SEO: Record<string, { title: string; description: string }> = {
+  'three-seconds-from-the-aisle': { title: 'Exhibition Stand Graphics: The 3-Second Rule | Standout', description: 'Visitors judge a shell scheme in about three seconds. What the fascia, back wall and counter need to say, and in what order.' },
+  'the-pre-show-email-that-fills-the-diary': { title: 'Pre-Show Emails That Book Stand Meetings | Standout', description: 'Registered visitors plan their route two weeks before the show. Three emails, sent in the right order, put your stand on that plan.' },
+  'what-a-good-host-does': { title: 'What a Good Exhibition Host Does on a Stand | Standout', description: 'Good exhibition hosts open conversations, qualify interest and capture details so your specialists spend their time on the right visitors.' },
+  'the-first-48-hours-after-the-show': { title: 'Post-Show Follow-Up: The First 48 Hours | Standout', description: 'Leads cool fast once the show closes. What to send in the first 48 hours after an exhibition, and to whom, to protect the return.' },
+  'what-to-capture-on-the-stand': { title: 'Exhibition Lead Capture: What to Record | Standout', description: 'Which visitor details to capture on the stand, which to leave out, and how to make every lead usable by sales after the show.' },
+  'one-team-before-during-after': { title: 'One Team for Before, During and After a Show | Standout', description: 'Why exhibitions pay better when one team runs the stand, the campaign, the coverage, lead capture and the follow-up as one job.' },
+}
+
+/** Article → the service it explains (index into SERVICES), for links both ways. -1: no single service. */
+export const ARTICLE_SERVICE: Record<string, number> = {
+  'three-seconds-from-the-aisle': 0,
+  'the-pre-show-email-that-fills-the-diary': 2,
+  'what-a-good-host-does': 6,
+  'the-first-48-hours-after-the-show': 9,
+  'what-to-capture-on-the-stand': 8,
+  'one-team-before-during-after': -1,
 }
 
 /* ------------------------------------------------------------------ JSON-LD */

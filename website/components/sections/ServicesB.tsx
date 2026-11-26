@@ -123,7 +123,7 @@ export function ServicesB() {
                     data-cursor="open"
                     className="group inline-flex w-fit items-center gap-2 text-[14px] font-medium text-mist transition-colors hover:text-signal"
                   >
-                    Read more
+                    Read more<span className="sr-only"> about {s.name}</span>
                     <span aria-hidden="true" className="text-signal transition-transform group-hover:translate-x-1">→</span>
                   </a>
 

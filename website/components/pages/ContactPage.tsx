@@ -48,7 +48,7 @@ export function ContactPage() {
                 <br />
                 {CONTACT.address[1]}
               </p>
-              <a href={CONTACT.mapHref} target="_blank" rel="noreferrer" className="group inline-flex w-fit items-center gap-2 border-b border-signal pb-1 font-mono text-[12px] uppercase text-mist transition-colors hover:text-signal">
+              <a href={CONTACT.mapHref} target="_blank" rel="noopener noreferrer" className="group inline-flex w-fit items-center gap-2 border-b border-signal pb-1 font-mono text-[12px] uppercase text-mist transition-colors hover:text-signal">
                 Open in Google Maps <span aria-hidden="true" className="text-signal transition-transform group-hover:translate-x-1">→</span>
               </a>
             </div>

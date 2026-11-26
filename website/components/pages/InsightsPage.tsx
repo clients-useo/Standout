@@ -8,8 +8,13 @@ import { articleHref, pageHref } from '@/lib/routes'
 import { useUI } from '@/lib/ui-store'
 import { PageShell, PageHero } from '@/components/PageShell'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
+import { ARTICLE_SERVICE } from '@/lib/seo'
+import { SERVICES } from '@/lib/content'
+import { SERVICE_PAGES } from '@/lib/service-pages'
+import { serviceHref } from '@/lib/routes'
 
-function Card({ a, featured = false }: { a: Article; featured?: boolean }) {
+function Card({ a, featured = false, level = 'h2' }: { a: Article; featured?: boolean; level?: 'h2' | 'h3' }) {
+  const Heading = level
   return (
     <a href={articleHref(a.slug)} className={`group flex border border-mist/12 bg-night/50 transition-colors hover:border-signal/70 ${featured ? 'flex-col md:flex-row' : 'flex-col'}`}>
       <span className={`relative block overflow-hidden ${featured ? 'aspect-[16/10] md:aspect-auto md:w-[58%]' : 'aspect-[16/10]'}`}>
@@ -21,7 +26,7 @@ function Card({ a, featured = false }: { a: Article; featured?: boolean }) {
           <span>{formatDate(a.date)}</span>
           <span>{a.readMinutes} min</span>
         </span>
-        <span className={`font-display font-extrabold leading-[1.05] tracking-[-0.025em] ${featured ? 'text-[clamp(1.6rem,2.8vw,2.6rem)]' : 'text-[clamp(1.2rem,1.6vw,1.5rem)]'} [text-wrap:balance]`}>{a.title}</span>
+        <Heading className={`font-display font-extrabold leading-[1.05] tracking-[-0.025em] ${featured ? 'text-[clamp(1.6rem,2.8vw,2.6rem)]' : 'text-[clamp(1.2rem,1.6vw,1.5rem)]'} [text-wrap:balance]`}>{a.title}</Heading>
         <span className="mt-2 font-mono text-[12px] uppercase text-mist/80 group-hover:text-signal">Read more <span aria-hidden="true" className="text-signal">→</span></span>
       </span>
     </a>
@@ -34,7 +39,7 @@ export function InsightsPage() {
   const list = cat === 'All' ? ARTICLES : ARTICLES.filter((a) => a.category === cat)
   return (
     <PageShell>
-      <PageHero crumbs={[{ label: 'Insights' }]} title="What we’ve learned on the floor.">
+      <PageHero crumbs={[{ label: 'Insights' }]} title="What we’ve learned on the floor." line="Practical guides to exhibition marketing in Dubai and the UAE: designing stand graphics that work from the aisle, filling the meeting diary before the show, briefing hosts, capturing leads sales can use, and following up while the conversation is fresh.">
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filter by topic">
           {CATEGORIES.map((c) => (
             <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={`h-10 rounded-full border px-4 font-mono text-[12px] uppercase transition-colors ${cat === c ? 'border-signal bg-signal text-night' : 'border-mist/20 text-mist/80 hover:border-signal hover:text-signal'}`}>
@@ -65,7 +70,7 @@ export function ArticlePage({ index }: { index: number }) {
     <PageShell>
       <article>
         <section className="relative overflow-hidden px-5 pb-10 pt-32 md:px-10 md:pb-14 md:pt-44">
-          <img src={PHOTOS.serviceBand} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+          <img fetchPriority="high" src={PHOTOS.serviceBand} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-hall/40 via-transparent to-hall/60" aria-hidden="true" />
           <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6">
             <Breadcrumbs items={[{ label: 'Insights', href: pageHref('insights') }, { label: a.title }]} />
@@ -89,6 +94,16 @@ export function ArticlePage({ index }: { index: number }) {
             {a.body.map((p, i) => (
               <p key={i} className={`leading-[1.7] text-mist/85 ${i === 0 ? 'text-[19px] md:text-[21px]' : 'text-[17px] md:text-[18px]'}`}>{p}</p>
             ))}
+            {(() => {
+              const si = ARTICLE_SERVICE[a.slug] ?? -1
+              const href = si >= 0 ? serviceHref(SERVICE_PAGES[si].slug) : pageHref('packages')
+              const label = si >= 0 ? SERVICES[si].name : 'Exhibition marketing packages'
+              return (
+                <p className="mt-2 text-[17px] leading-relaxed text-mist/85">
+                  How we do this for exhibitors: <a href={href} className="font-semibold text-mist underline decoration-signal/60 underline-offset-4 hover:text-signal">{label}</a>.
+                </p>
+              )
+            })()}
             <div className="mt-6 flex flex-col items-start gap-5 border-t border-mist/12 pt-8">
               <p className="font-display text-[clamp(1.4rem,2.2vw,2rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">Planning a show? Tell us the date and we’ll come back with a plan.</p>
               <button type="button" onClick={openContact} className="cta-glow inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[15px] font-semibold text-night transition-transform hover:-translate-y-0.5">
@@ -103,7 +118,7 @@ export function ArticlePage({ index }: { index: number }) {
           <h2 className="font-display text-[clamp(1.8rem,3vw,2.8rem)] font-extrabold leading-[1] tracking-[-0.03em]">More insights</h2>
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((x) => (
-              <li key={x.slug}><Card a={x} /></li>
+              <li key={x.slug}><Card a={x} level="h3" /></li>
             ))}
           </ul>
         </div>

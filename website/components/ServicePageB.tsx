@@ -15,6 +15,8 @@ import { ContactSheet } from '@/components/overlays/ContactSheet'
 import { ScrollLock } from '@/components/ui/Sheet'
 import { CtaPanel } from '@/components/CtaPanel'
 import { ServiceFaq } from '@/components/ServiceFaq'
+import { RelatedReading } from '@/components/RelatedReading'
+import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { SERVICE_VISUALS as VISUALS, IMAGE_POS } from '@/lib/service-visuals'
 
 /** Phone header shapes (whole literal class names so Tailwind keeps them). */
@@ -63,7 +65,8 @@ export function ServicePageB({ index, variant = 'b' }: { index: number; variant?
           <img fetchPriority="high" src={SERVICE_PHOTOS[index]} style={servicePhotoStyle(index)} alt={`${s.name} by Standout at an exhibition in the UAE`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-hall/75 via-hall/15 to-hall/40" aria-hidden="true" />
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-hall/70 via-transparent to-transparent" aria-hidden="true" />
-          <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 md:px-10 md:pb-20">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-5 pb-14 md:px-10 md:pb-20">
+            <Breadcrumbs items={[{ label: 'Services', href: homeHref('services') }, { label: s.name }]} />
             <h1 className="max-w-[20ch] font-display text-[clamp(1.5rem,3.9vw,3.95rem)] font-bold leading-[0.92] tracking-[-0.035em] [text-wrap:balance]">{s.name}</h1>
           </div>
         </section>
@@ -253,6 +256,7 @@ export function ServicePageB({ index, variant = 'b' }: { index: number; variant?
         )}
 
         <ServiceFaq slug={p.slug} name={s.short} />
+        <RelatedReading index={index} />
 
         {/* Related services: picture and name, no frames. */}
         <section className="px-5 pb-20 md:px-10 md:pb-28">

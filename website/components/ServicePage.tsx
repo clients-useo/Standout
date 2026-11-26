@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { CONTACT, SERVICES } from '@/lib/content'
 import { SERVICE_PAGES } from '@/lib/service-pages'
 import { ServiceFaq } from '@/components/ServiceFaq'
+import { RelatedReading } from '@/components/RelatedReading'
 import { SERVICE_PHOTOS, servicePhotoStyle } from '@/lib/assets'
 import { useUI } from '@/lib/ui-store'
 import { dimField } from '@/lib/field-dim'
@@ -109,6 +110,7 @@ export function ServicePage({ index }: { index: number }) {
         )}
 
         <ServiceFaq slug={p.slug} name={s.short} />
+        <RelatedReading index={index} />
 
         {/* Related */}
         <section className="px-5 py-16 md:px-10 md:py-20">

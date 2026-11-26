@@ -78,7 +78,7 @@ export function PageHero({ eyebrow, title, line, crumbs, wide = false, children 
   if (variant === 'c') return <PageHeroC eyebrow={eyebrow} title={title} line={line} crumbs={crumbs}>{children}</PageHeroC>
   return (
     <section className="relative overflow-hidden px-5 pb-12 pt-32 md:px-10 md:pb-16 md:pt-44">
-      <img src={PHOTOS.serviceBand} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      <img fetchPriority="high" src={PHOTOS.serviceBand} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-hall/40 via-transparent to-hall/60" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6">
         {crumbs && <Breadcrumbs items={crumbs} />}

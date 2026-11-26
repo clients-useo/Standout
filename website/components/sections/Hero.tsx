@@ -101,6 +101,8 @@ export function Hero() {
                 <span key={phase} className="hero-swap block" style={{ animationDelay: `${n * 70}ms` }}>
                   {line}
                 </span>
+                {/* A real space between the two lines, so the heading reads as words to crawlers and screen readers. */}
+                {n === 0 ? ' ' : null}
               </span>
             )
           })}
