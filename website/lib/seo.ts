@@ -42,9 +42,9 @@ export function pageMetadata({ title, description, path, image = DEFAULT_OG_IMAG
 export const PAGE_SEO = {
   home: {
     path: '/',
-    title: 'Exhibition Marketing Agency in Dubai & UAE | Standout',
+    title: 'Exhibition & Event Marketing Agency in Dubai | Standout',
     description:
-      'Dubai exhibition marketing agency: stand graphics, pre-show campaigns, hosts, event photo and video, lead capture and post-show follow-up from one team.',
+      'Dubai exhibition and event marketing agency: stand graphics, pre-show campaigns, hosts, event photo and video, lead capture and follow-up, one team.',
   },
   about: {
     path: '/about',
@@ -89,9 +89,9 @@ export type ServiceSeo = { title: string; description: string; keyword: string; 
 /** Search copy per service, keyed by slug (same slugs as SERVICE_PAGES). FAQs are drafts for the client to confirm. */
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   'stand-graphics': {
-    title: 'Exhibition Stand Graphics in Dubai | Standout',
-    description: 'Exhibition stand graphics in Dubai: wall panels, fascia, counters, screens and hanging banners designed to the organiser’s spec and delivered print-ready.',
-    keyword: 'exhibition stand graphics Dubai',
+    title: 'Exhibition Stand Graphics & Design in Dubai | Standout',
+    description: 'Exhibition stand graphics and design in Dubai: panels, fascia, counters, screens and banners built to the organiser’s spec and delivered print-ready.',
+    keyword: 'exhibition stand design dubai',
     faqs: [
       { q: 'What are exhibition stand graphics?', a: 'Stand graphics are the printed and on-screen artwork on an exhibition stand: back-wall panels, the fascia board, counter wraps, screen content and hanging banners. Good stand graphics tell a passing visitor who you are and what you do in about three seconds.' },
       { q: 'Can you brand a standard shell scheme stand?', a: 'Yes. Most of our stand graphics work turns a white shell scheme into a branded space. We design every panel, the fascia and the counter as one system, built to the organiser’s panel sizes and the exhibitor manual.' },
@@ -99,9 +99,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'print-collateral': {
-    title: 'Exhibition Print & Marketing Collateral in Dubai | Standout',
-    description: 'Brochures, company profiles, portfolio books, flyers and business cards for exhibitions in Dubai and the UAE, designed to keep selling after the show.',
-    keyword: 'exhibition brochure printing Dubai',
+    title: 'Brochure Printing & Company Profiles in Dubai | Standout',
+    description: 'Brochure printing, company profile design, flyers and business cards in Dubai, designed for your exhibition and delivered to the stand.',
+    keyword: 'brochure printing dubai',
     faqs: [
       { q: 'What print collateral do exhibitors need?', a: 'Most exhibitors need a short brochure or flyer to hand out, a fuller company profile or portfolio book for serious prospects, and business cards for everyone on the stand. We design all of them in one brand system with the stand.' },
       { q: 'Do you handle printing as well as design?', a: 'Yes. We design the collateral, prepare print-ready files and can manage printing and delivery to the stand in Dubai or Abu Dhabi.' },
@@ -109,9 +109,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'email-linkedin-marketing': {
-    title: 'Pre-Show Email & LinkedIn Outreach for Exhibitors | Standout',
-    description: 'Pre-event email and LinkedIn campaigns that find the right visitors and book meetings at your stand before the exhibition opens.',
-    keyword: 'pre-show email marketing exhibition',
+    title: 'Email & LinkedIn Marketing in Dubai | Standout',
+    description: 'Email marketing and LinkedIn outreach in Dubai that finds the right visitors and books meetings at your exhibition stand before the doors open.',
+    keyword: 'email marketing dubai',
     faqs: [
       { q: 'How does pre-show outreach book meetings?', a: 'We build a contact list of the people you want to meet at the show, then reach them through an email sequence and LinkedIn messages that invite them to a specific time at your stand. Accepted meetings go straight into your stand diary.' },
       { q: 'When should a pre-show campaign start?', a: 'Registered visitors usually plan their route in the two weeks before doors open, so the campaign should start three to four weeks before the show.' },
@@ -119,9 +119,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'paid-advertising': {
-    title: 'Event & Exhibition Digital Advertising in the UAE | Standout',
-    description: 'Social ads, Google Ads and organic posts that tell your market you’re exhibiting and drive visitors to your stand at UAE exhibitions.',
-    keyword: 'exhibition digital advertising UAE',
+    title: 'Event Promotion & Digital Ads in the UAE | Standout',
+    description: 'Event promotion with social ads, Google Ads and organic posts that tell your market you’re exhibiting and bring visitors to your stand.',
+    keyword: 'event promotion agency',
     faqs: [
       { q: 'Which ad channels work best before an exhibition?', a: 'LinkedIn ads reach B2B decision makers by job title and company, Meta ads reach wider audiences cheaply, and Google Ads catch people searching for the show or your category. Most campaigns use two or three together.' },
       { q: 'Can you target people attending a specific show?', a: 'We target by location around the venue, by interest in the show and its sector, and by the job titles that attend, which together reach most of the likely visitors.' },
@@ -129,9 +129,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'social-media-management': {
-    title: 'Live Event Social Media Management in Dubai | Standout',
-    description: 'Live posting, stories and reels from your stand during the exhibition, plus a content calendar for before, during and after the show.',
-    keyword: 'event social media coverage Dubai',
+    title: 'Event Social Media Coverage in Dubai | Standout',
+    description: 'Live social media coverage from your exhibition stand in Dubai: stories, posts and reels while the show is running, plus a content calendar.',
+    keyword: 'social media event marketing',
     faqs: [
       { q: 'What does live event social media include?', a: 'A content creator on the stand posts stories, photos and short reels to your channels while the show is running, following a content calendar agreed before the event.' },
       { q: 'Do we approve posts before they go live?', a: 'Yes. We agree tone, topics and an approval process with you before the show, so live content can go out quickly without surprises.' },
@@ -139,9 +139,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   presentations: {
-    title: 'Exhibition Screen Content & Digital Decks | Standout',
-    description: 'Looping stand-screen content, tablet presentations and video wall content designed to hold attention on your exhibition stand.',
-    keyword: 'exhibition screen content',
+    title: 'Presentation Design & Screen Content in Dubai | Standout',
+    description: 'Presentation design in Dubai for exhibitions: tablet decks, looping stand-screen content and video wall content that holds attention on the stand.',
+    keyword: 'presentation design dubai',
     faqs: [
       { q: 'What screen content does an exhibition stand need?', a: 'A short looping reel for the main screen that works without sound, a tablet deck your team can walk visitors through, and any content for LED or video walls.' },
       { q: 'Should stand screen content have sound?', a: 'Plan for no sound. Halls are loud, so the message has to work through motion, captions and clear visuals.' },
@@ -149,9 +149,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'hosts-and-hostesses': {
-    title: 'Exhibition Hosts & Hostesses in Dubai | Standout',
-    description: 'Exhibition hosts and hostesses in Dubai and Abu Dhabi, trained on your product and briefed on your goals, who engage visitors and capture their details.',
-    keyword: 'exhibition hostesses Dubai',
+    title: 'Exhibition Hostess Agency in Dubai | Standout',
+    description: 'Exhibition hosts and hostesses in Dubai and Abu Dhabi, trained on your product and briefed on your goals, who engage visitors and capture leads.',
+    keyword: 'hostess agency in dubai',
     faqs: [
       { q: 'What do exhibition hosts and hostesses do?', a: 'They welcome visitors, start conversations, qualify interest, capture contact details and hand serious prospects to your sales team, so your specialists spend their time on the right people.' },
       { q: 'Are your hosts trained on our product?', a: 'Yes. Every host is briefed on your products, your industry and your objectives for the show before the doors open.' },
@@ -159,9 +159,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   'photography-video': {
-    title: 'Event Photography & Videography in Dubai | Standout',
-    description: 'Exhibition and event photography, videography, on-stand interviews and same-day social content in Dubai and Abu Dhabi, from one crew.',
-    keyword: 'event videography Dubai',
+    title: 'Event Photographer & Videographer in Dubai | Standout',
+    description: 'Event photography and videography in Dubai and Abu Dhabi: stand coverage, interviews and same-day social content from one crew.',
+    keyword: 'event photographer dubai',
     faqs: [
       { q: 'What does event photo and video coverage include?', a: 'A photographer and videographer cover the stand, the visitors and key moments, record interviews on the stand and shoot mobile content for social media, then deliver edited photos and films.' },
       { q: 'How quickly do we get the content?', a: 'Social clips and selected photos can be delivered the same day. Edited highlight films usually follow within a few working days.' },
@@ -170,8 +170,8 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   'lead-capture': {
     title: 'Exhibition Lead Capture & Badge Scanning | Standout',
-    description: 'Tablet-based lead capture and badge scanning for exhibitions, with qualification questions and a clean CRM export after the show.',
-    keyword: 'exhibition lead capture',
+    description: 'Trade show lead capture on tablet or phone: badge scanning, qualification questions and a clean CRM export after the exhibition.',
+    keyword: 'trade show lead capture',
     faqs: [
       { q: 'How does exhibition lead capture work?', a: 'Your team scans the visitor’s badge or enters their details on a tablet or phone, answers a few qualification questions, and adds notes. Every lead is stored in one place instead of on business cards.' },
       { q: 'Can leads go straight into our CRM?', a: 'Yes. After the show we deliver a clean export mapped to your CRM fields, ready to import.' },
